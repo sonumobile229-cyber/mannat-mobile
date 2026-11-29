@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MANNAT MOBILE – Repair & Shop Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eef0;--card:#fff;--ink:#10242b;--mut:#5d7078;--brand:#0b4f4a;--brand-ink:#fff;--acc:#f28c28;--line:#d3dde0;--ok:#1b8a4b;--bad:#c2410c;--blue:#2563a8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a1e;--card:#15272d;--ink:#e6f0f2;--mut:#93a8af;--brand:#14867d;--line:#27424a;--ok:#4ade80;--bad:#fb923c;--blue:#7ab4f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a1e;--card:#15272d;--ink:#e6f0f2;--mut:#93a8af;--brand:#14867d;--line:#27424a;--ok:#4ade80;--bad:#fb923c;--blue:#7ab4f0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Hind,"Noto Sans Devanagari",system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 14px 92px}
+h1,h2,h3{font-family:"Baloo 2",Hind,sans-serif;margin:0;line-height:1.15}
+header{display:flex;align-items:center;gap:10px;padding:16px 0 10px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2";flex:none}
+header h1{font-size:20px}header small{color:var(--mut);display:block;font-size:13px}
+.sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;font:500 14px Hind;cursor:pointer}
+.hero{background:var(--brand);color:#fff;border-radius:18px;padding:16px;margin:6px 0 14px}
+.hero h2{font-size:22px}.hero p{margin:2px 0 14px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.stat b{font:800 24px "Baloo 2";display:block;line-height:1.1}.stat span{font-size:13px;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center;font:500 14px Hind;color:var(--ink);cursor:pointer}
+.tile i{display:block;font-style:normal;font-size:24px}
+h3{font-size:18px;margin:6px 0 8px}
+.job{display:grid;grid-template-columns:1fr auto;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--blue));border-radius:12px;margin-bottom:10px;padding:10px 12px;gap:4px 12px;cursor:pointer;text-align:left;width:100%;color:var(--ink);font:inherit}
+.job b{font-size:17px}.job .m{color:var(--mut);font-size:14px}
+.job .amt{font:800 18px "Baloo 2";text-align:right}
+.chip{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.s0{--c:var(--blue)}.s1{--c:var(--acc)}.s2{--c:var(--ok)}.s3{--c:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:15px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px;margin-top:14px;background:var(--brand);color:#fff;font:600 17px Hind;cursor:pointer}
+.btn.wa{background:#1f9d55}.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}.row b{font-weight:600}
+.back{background:none;border:0;color:var(--brand);font:600 16px Hind;padding:8px 0;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .back{color:var(--acc)}}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{flex:1;min-width:70px;padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Hind;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.low{color:var(--bad);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:480px}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:500 12px Hind;padding:4px 0;cursor:pointer}
+nav button i{display:block;font-style:normal;font-size:21px}
+nav button.on{color:var(--brand);font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on{color:var(--acc)}}
+.empty{color:var(--mut);text-align:center;padding:22px 0}
+.login{padding-top:40px;text-align:center}
+.login .logo{margin:0 auto 12px;width:64px;height:64px;font-size:32px}
+.note{color:var(--mut);font-size:13px;margin-top:10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var KEY="mannat_mobile_v2";
+var D={
+hi:{app:"Repair & Shop Manager",hello:"नमस्ते! Welcome 👋",sub:"आपकी दुकान का मैनेजमेंट एक ही जगह",tot:"कुल रिपेयर",pend:"पेंडिंग जॉब",rd:"तैयार / डिलीवर",est:"जॉब एस्टिमेट",
+home:"होम",nw:"नई रिपेयर",cu:"ग्राहक",bi:"बिलिंग",st:"स्टॉक",pay:"पेमेंट",rep:"रिपोर्ट",shop:"दुकान मैनेजमेंट",recent:"हाल की रिपेयर",
+name:"ग्राहक का नाम",ph:"मोबाइल नंबर",model:"मोबाइल मॉडल",issue:"खराबी",amt:"एस्टिमेट (₹)",adv:"एडवांस (₹)",save:"रिपेयर सेव करें",
+s:["आया","रिपेयर में","तैयार","डिलीवर"],status:"स्टेटस",paid:"जमा",due:"बाकी",rec:"पेमेंट जमा करें",wa:"WhatsApp पर बिल भेजें",
+item:"सामान का नाम",qty:"मात्रा",price:"कीमत (₹)",add:"जोड़ें",low:"कम स्टॉक",collected:"कुल वसूली",dues:"कुल बाकी",today:"आज की वसूली",stockval:"स्टॉक की कीमत",
+none:"अभी कुछ नहीं है",back:"← वापस",owner:"मालिक (Owner)",staff:"स्टाफ (Staff)",pin:"PIN डालें",enter:"अंदर जाएं",wrong:"ईमेल या पासवर्ड गलत है",norole:"इस अकाउंट को अभी अनुमति नहीं मिली है",out:"लॉग आउट",
+saved:"सेव हो गया ✓",jobs:"जॉब",bill:"बिल",ownly:"यह रिपोर्ट सिर्फ मालिक देख सकता है।",call:"कॉल करें",billed:"कुल बिल",hist:"पेमेंट का हिसाब",amount:"रकम (₹)",need:"नाम और मोबाइल जरूरी है",load:"डेटा लोड हो रहा है…",err:"सेव नहीं हुआ, फिर कोशिश करें",local:"⚠ डेटा सिर्फ इस फोन में है, दूसरे फोन से शेयर नहीं हो रहा।",shared:"☁ शेयर्ड"},
+en:{app:"Repair & Shop Manager",hello:"Hello! Welcome 👋",sub:"Your whole shop in one place",tot:"Total Repairs",pend:"Pending Jobs",rd:"Ready / Delivered",est:"Job Estimates",
+home:"Home",nw:"New Repair",cu:"Customers",bi:"Billing",st:"Stock",pay:"Payments",rep:"Reports",shop:"Shop Management",recent:"Recent Repair Jobs",
+name:"Customer name",ph:"Mobile number",model:"Phone model",issue:"Problem",amt:"Estimate (₹)",adv:"Advance (₹)",save:"Save repair",
+s:["Received","In Repair","Ready","Delivered"],status:"Status",paid:"Paid",due:"Due",rec:"Record payment",wa:"Send bill on WhatsApp",
+item:"Item name",qty:"Quantity",price:"Price (₹)",add:"Add",low:"Low stock",collected:"Total collected",dues:"Total due",today:"Collected today",stockval:"Stock value",
+none:"Nothing here yet",back:"← Back",owner:"Owner",staff:"Staff",pin:"Enter PIN",enter:"Enter",wrong:"Wrong email or password",norole:"This account has no access yet",out:"Log out",
+saved:"Saved ✓",jobs:"jobs",bill:"Bill",ownly:"Only the owner can see reports.",call:"Call",billed:"Total billed",hist:"Payment history",amount:"Amount (₹)",need:"Name and phone are required",load:"Loading data…",err:"Not saved, please try again",local:"⚠ Data is only on this phone and is not shared.",shared:"☁ Shared"}};
+var today=function(){return new Date().toISOString().slice(0,10)};
+var S={lang:"hi",role:null,email:"",jobs:[],stock:[],ready:false},V="home",SEL=null,MSG="",dirty=false,unsubs=[];
+try{var o=JSON.parse(localStorage.getItem(KEY));if(o)S.lang=o.lang||"hi"}catch(x){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({lang:S.lang}))}catch(x){}}
+function byId(a,id){return a.filter(function(x){return x.id===id})[0]}
+function put(col,o){FB.set(col,o).catch(function(){toast(t("err"))})}
+function jobNo(j){return S.jobs.indexOf(j)+1}
+function sub(col){unsubs.push(FB.listen(col,function(a){S[col]=a.sort(function(x,y){return x.id-y.id});S.ready=true;refresh()},function(){toast(t("err"))}))}
+function refresh(){var a=document.activeElement;if(a&&a.tagName==="INPUT"){dirty=true;return}draw()}
+document.addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(dirty&&!(a&&a.tagName==="INPUT")){dirty=false;draw()}},250)});
+function startApp(){FB.onAuth(async function(u){unsubs.forEach(function(f){f()});unsubs=[];S.jobs=[];S.stock=[];S.ready=false;
+if(!u){S.role=null;draw();return}
+var r=null;try{r=await FB.role(u.uid)}catch(x){}
+if(r!=="owner"&&r!=="staff"){FB.logout();toast(t("norole"));return}
+S.role=r;S.email=u.email||"";V="home";sub("jobs");sub("stock");draw()})}
+if(window.FB)startApp();else addEventListener("fbready",startApp);
+function t(k){return D[S.lang][k]}
+function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function R(n){return"₹"+Number(n||0).toLocaleString("en-IN")}
+function paid(j){return j.pays.reduce(function(a,p){return a+p.a},0)}
+function go(v,id){V=v;SEL=id||null;draw();scrollTo(0,0)}
+function toast(m){MSG=m;draw();setTimeout(function(){MSG="";draw()},1600)}
+function jobCard(j){return'<button class="job s'+j.st+'" onclick="go(\'bill\',\''+j.id+'\')"><b>'+e(j.name)+'</b><span class="amt">'+R(j.est)+'</span><span class="m">'+e(j.model)+' · '+e(j.issue)+'<br>'+e(j.phone)+'</span><span style="text-align:right;align-self:end"><span class="chip s'+j.st+'">'+t("s")[j.st]+'</span></span></button>'}
+function login(){return'<div class="login"><div class="logo">M</div><h1>MANNAT MOBILE</h1><p class="note" style="margin:2px 0 18px">'+t("app")+'</p><div class="card" style="text-align:left"><label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><button class="btn" onclick="doLogin()">'+t("enter")+'</button></div><button class="pill" onclick="lang()">हिंदी / English</button></div>'}
+function doLogin(){var b=val("em"),p=document.getElementById("pw").value;if(!b||!p)return;if(!window.FB){toast(t("err"));return}FB.login(b,p).catch(function(){toast(t("wrong"))})}
+function lang(){S.lang=S.lang==="hi"?"en":"hi";persist();draw()}
+function logout(){FB.logout()}
+function home(){
+var tot=S.jobs.length,pd=S.jobs.filter(function(j){return j.st<2}).length,rd=tot-pd,es=S.jobs.reduce(function(a,j){return a+j.est},0);
+var h='<div class="hero"><h2>'+t("hello")+'</h2><p>'+t("sub")+'</p><div class="stats"><div class="stat"><b>'+tot+'</b><span>'+t("tot")+'</span></div><div class="stat"><b>'+pd+'</b><span>'+t("pend")+'</span></div><div class="stat"><b>'+rd+'</b><span>'+t("rd")+'</span></div><div class="stat"><b>'+R(es)+'</b><span>'+t("est")+'</span></div></div></div>';
+h+='<h3>'+t("shop")+'</h3><div class="tiles">'+[["nw","➕","new"],["cu","👥","cust"],["bi","🧾","billing"],["st","📦","stock"],["pay","💰","pays"],["rep","📊","reports"]].map(function(x){return'<button class="tile" onclick="go(\''+x[2]+'\')"><i>'+x[1]+'</i>'+t(x[0])+'</button>'}).join("")+'</div>';
+h+='<h3>'+t("recent")+'</h3>'+(S.jobs.length?S.jobs.slice().reverse().slice(0,6).map(jobCard).join(""):'<p class="empty">'+t("none")+'</p>');
+return h}
+function newJob(){
+return'<h2>'+t("nw")+'</h2><div class="card"><label>'+t("name")+'</label><input id="n"><label>'+t("ph")+'</label><input id="p" inputmode="tel" maxlength="10"><label>'+t("model")+'</label><input id="m"><label>'+t("issue")+'</label><input id="i"><label>'+t("amt")+'</label><input id="a" inputmode="numeric"><label>'+t("adv")+'</label><input id="v" inputmode="numeric"><button class="btn" onclick="addJob()">'+t("save")+'</button></div>'}
+function val(i){return document.getElementById(i).value.trim()}
+function addJob(){
+var n=val("n"),p=val("p");if(!n||!p){toast(t("need"));return}
+var adv=Number(val("v"))||0,j={id:String(Date.now()),name:n,phone:p,model:val("m"),issue:val("i"),est:Number(val("a"))||0,st:0,pays:adv?[{a:adv,d:today()}]:[],d:today()};
+V="home";put("jobs",j);toast(t("saved"))}
+function cust(){
+var g={};S.jobs.forEach(function(j){var c=g[j.phone]||(g[j.phone]={name:j.name,phone:j.phone,n:0,sum:0});c.n++;c.sum+=j.est});
+var l=Object.keys(g).map(function(k){return g[k]});
+return'<h2>'+t("cu")+'</h2><div style="height:10px"></div>'+(l.length?l.map(function(c){return'<div class="card"><div class="row"><b>'+e(c.name)+'</b><span>'+c.n+' '+t("jobs")+'</span></div><div class="row"><span>'+e(c.phone)+'</span><span>'+t("billed")+': '+R(c.sum)+'</span></div><a class="btn alt" style="margin-top:8px" href="tel:'+e(c.phone)+'">📞 '+t("call")+'</a></div>'}).join(""):'<p class="empty">'+t("none")+'</p>')}
+function billing(){return'<h2>'+t("bi")+'</h2><div style="height:10px"></div>'+(S.jobs.length?S.jobs.slice().reverse().map(jobCard).join(""):'<p class="empty">'+t("none")+'</p>')}
+function bill(){
+var j=S.jobs.filter(function(x){return x.id===SEL})[0];if(!j)return billing();
+var due=j.est-paid(j),msg="MANNAT MOBILE\n"+t("bill")+" #"+jobNo(j)+"\n"+j.name+" – "+j.model+" ("+j.issue+")\n"+t("status")+": "+t("s")[j.st]+"\n"+t("est")+": "+R(j.est)+"\n"+t("paid")+": "+R(paid(j))+"\n"+t("due")+": "+R(due),
+ph=j.phone.replace(/\D/g,""),link="https://wa.me/"+(ph.length===10?"91"+ph:ph)+"?text="+encodeURIComponent(msg);
+return'<button class="back" onclick="go(\'billing\')">'+t("back")+'</button><div class="card"><h2>'+t("bill")+' #'+jobNo(j)+'</h2><div class="row"><span>'+e(j.name)+'</span><span>'+e(j.phone)+'</span></div><div class="row"><span>'+e(j.model)+'</span><span>'+e(j.issue)+'</span></div><div class="row"><span>'+t("est")+'</span><b>'+R(j.est)+'</b></div><div class="row"><span>'+t("paid")+'</span><b>'+R(paid(j))+'</b></div><div class="row"><span>'+t("due")+'</span><b class="'+(due>0?"low":"")+'">'+R(due)+'</b></div></div>'
++'<div class="card"><label>'+t("status")+'</label><div class="seg">'+t("s").map(function(s,i){return'<button class="s'+i+(j.st===i?" on":"")+'" onclick="setSt(\''+j.id+'\','+i+')">'+s+'</button>'}).join("")+'</div></div>'
++'<div class="card"><label>'+t("amount")+'</label><input id="pa" inputmode="numeric"><button class="btn" onclick="addPay(\''+j.id+'\')">'+t("rec")+'</button></div>'
++'<a class="btn wa" href="'+link+'" target="_blank" rel="noopener">💬 '+t("wa")+'</a>'}
+function setSt(id,s){var j=byId(S.jobs,id);if(j){j=JSON.parse(JSON.stringify(j));j.st=s;put("jobs",j)}}
+function addPay(id){var a=Number(val("pa"));if(!a)return;var j=byId(S.jobs,id);if(!j)return;j=JSON.parse(JSON.stringify(j));j.pays.push({a:a,d:today()});put("jobs",j);toast(t("saved"))}
+function stock(){
+return'<h2>'+t("st")+'</h2><div class="card"><label>'+t("item")+'</label><input id="sn"><div style="display:flex;gap:8px"><div style="flex:1"><label>'+t("qty")+'</label><input id="sq" inputmode="numeric"></div><div style="flex:1"><label>'+t("price")+'</label><input id="sp" inputmode="numeric"></div></div><button class="btn" onclick="addStock()">'+t("add")+'</button></div>'
++S.stock.map(function(s){return'<div class="card"><div class="row"><b>'+e(s.name)+'</b><span>'+R(s.price)+'</span></div><div class="row"><span class="'+(s.qty<3?"low":"")+'">'+(s.qty<3?t("low")+" ":"")+'</span><span class="qty"><button aria-label="-" onclick="adj(\''+s.id+'\',-1)">−</button><b>'+s.qty+'</b><button aria-label="+" onclick="adj(\''+s.id+'\',1)">+</button></span></div></div>'}).join("")}
+function addStock(){var n=val("sn");if(!n)return;put("stock",{id:String(Date.now()),name:n,qty:Number(val("sq"))||0,price:Number(val("sp"))||0});toast(t("saved"))}
+function adj(id,d){var s=byId(S.stock,id);if(s){s=JSON.parse(JSON.stringify(s));s.qty=Math.max(0,s.qty+d);put("stock",s)}}
+function pays(){
+var l=[];S.jobs.forEach(function(j){j.pays.forEach(function(p){l.push({n:j.name,m:j.model,a:p.a,d:p.d})})});
+var due=S.jobs.reduce(function(a,j){return a+Math.max(0,j.est-paid(j))},0),col=l.reduce(function(a,p){return a+p.a},0);
+return'<h2>'+t("pay")+'</h2><div class="card" style="margin-top:10px"><div class="row"><span>'+t("collected")+'</span><b>'+R(col)+'</b></div><div class="row"><span>'+t("dues")+'</span><b class="low">'+R(due)+'</b></div></div><h3>'+t("hist")+'</h3>'+(l.length?l.reverse().map(function(p){return'<div class="card"><div class="row"><b>'+e(p.n)+'</b><b>'+R(p.a)+'</b></div><div class="row"><span>'+e(p.m)+'</span><span>'+p.d+'</span></div></div>'}).join(""):'<p class="empty">'+t("none")+'</p>')}
+function reports(){
+if(S.role!=="owner")return'<h2>'+t("rep")+'</h2><p class="empty">'+t("ownly")+'</p>';
+var col=0,td=0,due=0;S.jobs.forEach(function(j){j.pays.forEach(function(p){col+=p.a;if(p.d===today())td+=p.a});due+=Math.max(0,j.est-paid(j))});
+var sv=S.stock.reduce(function(a,s){return a+s.qty*s.price},0);
+return'<h2>'+t("rep")+'</h2><div class="card" style="margin-top:10px"><div class="row"><span>'+t("today")+'</span><b>'+R(td)+'</b></div><div class="row"><span>'+t("collected")+'</span><b>'+R(col)+'</b></div><div class="row"><span>'+t("dues")+'</span><b class="low">'+R(due)+'</b></div><div class="row"><span>'+t("stockval")+'</span><b>'+R(sv)+'</b></div></div><div class="card">'+t("s").map(function(s,i){return'<div class="row"><span class="chip s'+i+'">'+s+'</span><b>'+S.jobs.filter(function(j){return j.st===i}).length+'</b></div>'}).join("")+'</div>'}
+function draw(){
+var a=document.getElementById("app");
+if(!S.role){a.innerHTML=login();return}
+var body=!S.ready?'<p class="empty">'+t("load")+'</p>':{home:home,"new":newJob,cust:cust,billing:billing,bill:bill,stock:stock,pays:pays,reports:reports}[V]();
+var nv=[["home","🏠","home"],["new","➕","nw"],["cust","👥","cu"],["billing","🧾","bi"],["stock","📦","st"]];
+a.innerHTML='<header><div class="logo">M</div><div><h1>MANNAT MOBILE</h1><small>'+t("app")+' · '+(S.role==="owner"?t("owner"):t("staff"))+' · '+e(S.email)+'</small></div><span class="sp"></span><button class="pill" onclick="lang()">'+(S.lang==="hi"?"EN":"हिं")+'</button><button class="pill" onclick="logout()">'+t("out")+'</button></header>'+body
++'<nav><div>'+nv.map(function(x){return'<button class="'+(V===x[0]||(V==="bill"&&x[0]==="billing")?"on":"")+'" onclick="go(\''+x[0]+'\')"><i>'+x[1]+'</i>'+t(x[2])+'</button>'}).join("")+'</div></nav>'+(MSG?'<div class="toast" role="status">'+e(MSG)+'</div>':"");
+}
+draw();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,onSnapshot,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {CFG} from "./firebase-config.js";
+const app=initializeApp(CFG),auth=getAuth(app);
+const fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+window.FB={
+login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+logout:()=>signOut(auth),
+onAuth:cb=>onAuthStateChanged(auth,cb),
+set:(c,o)=>setDoc(doc(fs,c,o.id),o),
+listen:(c,cb,err)=>onSnapshot(collection(fs,c),sn=>cb(sn.docs.map(d=>d.data())),err),
+role:async uid=>{const d=await getDoc(doc(fs,"users",uid));return d.exists()?d.data().role:null}
+};
+window.dispatchEvent(new Event("fbready"));
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function role() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    function staffOrOwner() {
+      return request.auth != null && role() in ['owner', 'staff'];
+    }
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /jobs/{id} {
+      allow read, create, update: if staffOrOwner();
+      allow delete: if request.auth != null && role() == 'owner';
+    }
+    match /stock/{id} {
+      allow read, create, update: if staffOrOwner();
+      allow delete: if request.auth != null && role() == 'owner';
+    }
+  }
+}
